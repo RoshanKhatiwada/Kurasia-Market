@@ -6,7 +6,7 @@ $vendors = km_vendors();
 
 <main id="main" class="wrap section directory">
 	<div class="crumb">
-		<a href="<?= esc_url( km_link() ); ?>">ホーム</a> / 出店者一覧
+		<a href="<?= esc_url(km_link()); ?>">ホーム</a> / 出店者一覧
 	</div>
 	<div class="page-heading">
 		<span class="eyebrow">THE DIRECTORY / 01</span>
@@ -23,8 +23,8 @@ $vendors = km_vendors();
 			ジャンル
 			<select id="maker-category">
 				<option value="">すべてのジャンル</option>
-				<?php foreach ( array_unique( array_merge( km_categories(), array_column( $vendors, 'category' ) ) ) as $cat ) : ?>
-					<option value="<?= esc_attr( $cat ); ?>"><?= esc_html( $cat ); ?></option>
+				<?php foreach (array_unique(array_merge(km_categories(), array_column($vendors, 'category'))) as $cat) : ?>
+					<option value="<?= esc_attr($cat); ?>"><?= esc_html($cat); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</label>
@@ -32,14 +32,14 @@ $vendors = km_vendors();
 	</div>
 
 	<div class="results">
-		<span id="maker-count" aria-live="polite"><?= count( $vendors ); ?> 件の出店者</span>
+		<span id="maker-count" aria-live="polite"><?= count($vendors); ?> 件の出店者</span>
 		<small>MAKERS COLLECTION</small>
 	</div>
 
 	<div class="maker-grid" id="maker-list">
-		<?php km_cards( $vendors ); ?>
+		<?php km_cards($vendors); ?>
 	</div>
-	<p id="maker-empty" <?= count( $vendors ) ? 'hidden' : ''; ?>>該当する出店者が見つかりませんでした。</p>
+	<p id="maker-empty" <?= count($vendors) ? 'hidden' : ''; ?>>該当する出店者が見つかりませんでした。</p>
 </main>
 
 <?php get_footer(); ?>

@@ -7,7 +7,7 @@ $status = km_form_status();
 
 <main id="main" class="wrap section application">
 	<div class="crumb">
-		<a href="<?= esc_url( km_link() ); ?>">ホーム</a> / 出店お申し込み
+		<a href="<?= esc_url(km_link()); ?>">ホーム</a> / 出店お申し込み
 	</div>
 
 	<div class="page-heading">
@@ -34,9 +34,9 @@ $status = km_form_status();
 		</aside>
 
 		<div>
-			<?php if ( $status === 'sent' ) : ?>
+			<?php if ($status === 'sent') : ?>
 				<p class="form-notice" role="status">申込を受け付けました。出店の確定ではありません。</p>
-			<?php elseif ( $status === 'invalid' || $status === 'wait' ) : ?>
+			<?php elseif ($status === 'invalid' || $status === 'wait') : ?>
 				<p class="form-notice error" role="alert">
 					<?= $status === 'wait' ? '時間をおいて再度お試しください。' : '入力内容を確認し、再度お試しください。'; ?>
 				</p>
@@ -47,9 +47,8 @@ $status = km_form_status();
 				class="application-form"
 				data-demo="<?= $demo ? 'yes' : 'no'; ?>"
 				method="post"
-				action="<?= esc_url( $demo ? '#' : km_form_action() ); ?>"
-			>
-				<?php if ( ! $demo ) km_form_token(); ?>
+				action="<?= esc_url($demo ? '#' : km_form_action()); ?>">
+				<?php if (! $demo) km_form_token(); ?>
 
 				<div class="form-notice">
 					<?= $demo ? 'DEMO — 入力内容は送信・保存されません。' : '必須項目を入力し、内容を確認してください。'; ?>
@@ -94,8 +93,8 @@ $status = km_form_status();
 							ジャンル <b>*</b>
 							<select name="category" required>
 								<option value="">選択してください</option>
-								<?php foreach ( km_categories() as $cat ) : ?>
-									<option value="<?= esc_attr( $cat ); ?>"><?= esc_html( $cat ); ?></option>
+								<?php foreach (km_categories() as $cat) : ?>
+									<option value="<?= esc_attr($cat); ?>"><?= esc_html($cat); ?></option>
 								<?php endforeach; ?>
 							</select>
 						</label>
@@ -119,17 +118,17 @@ $status = km_form_status();
 					<div class="booth-info">
 						<div>
 							<small>ブースサイズ</small>
-							<strong><?= esc_html( km_setting( 'booth_section_1' ) ); ?></strong>
+							<strong><?= esc_html(km_setting('booth_section_1')); ?></strong>
 						</div>
 						<div>
 							<small>出店日</small>
-							<strong><?= esc_html( km_setting( 'booth_section_2' ) ); ?></strong>
+							<strong><?= esc_html(km_setting('booth_section_2')); ?></strong>
 						</div>
 					</div>
 					<div class="field-grid">
 						<label>
 							ブース数
-							<input name="booths" type="number" min="1" max="<?= max( 1, min( 10, (int) km_setting( 'booth_section_3' ) ) ); ?>" value="1" required>
+							<input name="booths" type="number" min="1" max="<?= max(1, min(10, (int) km_setting('booth_section_3'))); ?>" value="1" required>
 						</label>
 						<label>
 							テーブル（台）

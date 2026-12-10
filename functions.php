@@ -1,5 +1,5 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
+if (! defined('ABSPATH')) {
 	exit;
 }
 
@@ -8,18 +8,18 @@ require_once __DIR__ . '/market-data.php';
 add_action(
 	'after_setup_theme',
 	function () {
-		add_theme_support( 'title-tag' );
-		add_theme_support( 'post-thumbnails' );
-		add_theme_support( 'automatic-feed-links' );
-		add_theme_support( 'html5', [ 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ] );
+		add_theme_support('title-tag');
+		add_theme_support('post-thumbnails');
+		add_theme_support('automatic-feed-links');
+		add_theme_support('html5', ['search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
 	}
 );
 
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'km-style', get_stylesheet_uri(), [], '2.0.0' );
-		wp_enqueue_script( 'km-script', get_theme_file_uri( '/assets/market.js' ), [], '2.0.0', true );
+		wp_enqueue_style('km-style', get_stylesheet_uri(), [], '2.0.0');
+		wp_enqueue_script('km-script', get_theme_file_uri('/assets/market.js'), [], '2.0.0', true);
 	}
 );
 
@@ -29,13 +29,13 @@ add_action(
 		register_post_type(
 			'km_vendor',
 			[
-				'labels'       => [ 'name' => '出店者 / Exhibitors', 'singular_name' => '出店者' ],
+				'labels'       => ['name' => '出店者 / Exhibitors', 'singular_name' => '出店者'],
 				'public'       => true,
 				'show_in_rest' => true,
-				'supports'     => [ 'title', 'editor', 'thumbnail', 'excerpt' ],
+				'supports'     => ['title', 'editor', 'thumbnail', 'excerpt'],
 				'menu_icon'    => 'dashicons-store',
 				'has_archive'  => false,
-				'rewrite'      => [ 'slug' => 'market-vendor' ],
+				'rewrite'      => ['slug' => 'market-vendor'],
 			]
 		);
 
@@ -53,13 +53,13 @@ add_action(
 		register_post_type(
 			'km_application',
 			[
-				'labels'              => [ 'name' => '出店申込 / Applications', 'singular_name' => '出店申込' ],
+				'labels'              => ['name' => '出店申込 / Applications', 'singular_name' => '出店申込'],
 				'public'              => false,
 				'publicly_queryable'  => false,
 				'show_ui'             => true,
 				'show_in_rest'        => false,
 				'exclude_from_search' => true,
-				'supports'            => [ 'title', 'editor' ],
+				'supports'            => ['title', 'editor'],
 				'menu_icon'           => 'dashicons-clipboard',
 				'map_meta_cap'        => false,
 				'capabilities'        => array_fill_keys(
@@ -89,7 +89,7 @@ add_action(
 add_action(
 	'after_switch_theme',
 	function () {
-		if ( ! get_page_by_path( 'exhibitors' ) ) {
+		if (! get_page_by_path('exhibitors')) {
 			$id = wp_insert_post(
 				[
 					'post_type'   => 'page',
@@ -100,12 +100,12 @@ add_action(
 				true
 			);
 
-			if ( ! is_wp_error( $id ) && $id ) {
-				update_post_meta( $id, '_wp_page_template', 'listofstoreopeners.php' );
+			if (! is_wp_error($id) && $id) {
+				update_post_meta($id, '_wp_page_template', 'listofstoreopeners.php');
 			}
 		}
 
-		if ( ! get_page_by_path( 'apply' ) ) {
+		if (! get_page_by_path('apply')) {
 			$id = wp_insert_post(
 				[
 					'post_type'   => 'page',
@@ -116,20 +116,21 @@ add_action(
 				true
 			);
 
-			if ( ! is_wp_error( $id ) && $id ) {
-				update_post_meta( $id, '_wp_page_template', 'appforcompany.php' );
+			if (! is_wp_error($id) && $id) {
+				update_post_meta($id, '_wp_page_template', 'appforcompany.php');
 			}
 		}
 	}
 );
 
-function km_link( $page = 'home' ) {
-	if ( 'home' === $page ) {
-		return home_url( '/' );
+function km_link($page = 'home')
+{
+	if ('home' === $page) {
+		return home_url('/');
 	}
 
-	if ( in_array( $page, [ 'event', 'about', 'privacy' ], true ) ) {
-		return home_url( '/' ) . '#' . $page;
+	if (in_array($page, ['event', 'about', 'privacy'], true)) {
+		return home_url('/') . '#' . $page;
 	}
 
 	$template = 'directory' === $page ? 'listofstoreopeners.php' : 'appforcompany.php';
@@ -143,17 +144,17 @@ function km_link( $page = 'home' ) {
 		]
 	);
 
-	if ( $pages ) {
-		return get_permalink( $pages[0] );
+	if ($pages) {
+		return get_permalink($pages[0]);
 	}
 
 	$slug = 'directory' === $page ? 'exhibitors' : 'apply';
-	return home_url( '/?km_page=' . $slug );
+	return home_url('/?km_page=' . $slug);
 }
 
 add_filter(
 	'query_vars',
-	function ( $vars ) {
+	function ($vars) {
 		$vars[] = 'km_page';
 		return $vars;
 	}
@@ -161,14 +162,14 @@ add_filter(
 
 add_filter(
 	'template_include',
-	function ( $template ) {
-		$p = get_query_var( 'km_page' );
+	function ($template) {
+		$p = get_query_var('km_page');
 
-		if ( 'exhibitors' === $p ) {
+		if ('exhibitors' === $p) {
 			return __DIR__ . '/listofstoreopeners.php';
 		}
 
-		if ( 'apply' === $p ) {
+		if ('apply' === $p) {
 			return __DIR__ . '/appforcompany.php';
 		}
 
@@ -176,20 +177,24 @@ add_filter(
 	}
 );
 
-function km_asset( $name ) {
-	return get_theme_file_uri( '/assets/' . $name );
+function km_asset($name)
+{
+	return get_theme_file_uri('/assets/' . $name);
 }
 
-function km_setting( $key ) {
+function km_setting($key)
+{
 	$defaults = km_defaults();
-	return get_theme_mod( $key, $defaults[ $key ] ?? '' );
+	return get_theme_mod($key, $defaults[$key] ?? '');
 }
 
-function km_demo() {
-	return ! get_theme_mod( 'km_live_form', false );
+function km_demo()
+{
+	return ! get_theme_mod('km_live_form', false);
 }
 
-function km_vendors() {
+function km_vendors()
+{
 	$posts = get_posts(
 		[
 			'post_type'   => 'km_vendor',
@@ -200,22 +205,22 @@ function km_vendors() {
 		]
 	);
 
-	if ( ! $posts ) {
-		return get_theme_mod( 'km_sample_vendors', true ) ? km_samples() : [];
+	if (! $posts) {
+		return get_theme_mod('km_sample_vendors', true) ? km_samples() : [];
 	}
 
 	$out = [];
 
-	foreach ( $posts as $p ) {
-		$terms = get_the_terms( $p->ID, 'km_category' );
-		$cat   = ( ! is_wp_error( $terms ) && $terms ) ? $terms[0]->name : 'その他';
+	foreach ($posts as $p) {
+		$terms = get_the_terms($p->ID, 'km_category');
+		$cat   = (! is_wp_error($terms) && $terms) ? $terms[0]->name : 'その他';
 		$out[] = [
 			'name'        => $p->post_title,
 			'category'    => $cat,
-			'description' => wp_trim_words( wp_strip_all_tags( $p->post_excerpt ?: $p->post_content ), 25 ),
-			'image'       => get_the_post_thumbnail_url( $p, 'medium_large' ) ?: km_asset( 'ceramic.svg' ),
-			'date'        => km_setting( 'banner_section_2' ),
-			'url'         => get_permalink( $p ),
+			'description' => wp_trim_words(wp_strip_all_tags($p->post_excerpt ?: $p->post_content), 25),
+			'image'       => get_the_post_thumbnail_url($p, 'medium_large') ?: km_asset('ceramic.svg'),
+			'date'        => km_setting('banner_section_2'),
+			'url'         => get_permalink($p),
 			'sample'      => false,
 		];
 	}
@@ -225,8 +230,8 @@ function km_vendors() {
 
 add_action(
 	'customize_register',
-	function ( $customizer ) {
-		$customizer->add_section( 'km_event', [ 'title' => 'Craft Market / 開催情報' ] );
+	function ($customizer) {
+		$customizer->add_section('km_event', ['title' => 'Craft Market / 開催情報']);
 
 		$labels = [
 			'banner_section_1' => '開催年',
@@ -239,7 +244,7 @@ add_action(
 			'booth_section_3'   => 'ブース数の上限',
 		];
 
-		foreach ( km_defaults() as $key => $value ) {
+		foreach (km_defaults() as $key => $value) {
 			$customizer->add_setting(
 				$key,
 				[
@@ -251,23 +256,23 @@ add_action(
 				$key,
 				[
 					'section' => 'km_event',
-					'label'   => $labels[ $key ],
+					'label'   => $labels[$key],
 					'type'    => 'text',
 				]
 			);
 		}
 
 		$options = [
-			'km_sample_vendors' => [ 'サンプル出店者を表示', true ],
-			'km_live_form'      => [ '実際の申込受付を有効にする', false ],
+			'km_sample_vendors' => ['サンプル出店者を表示', true],
+			'km_live_form'      => ['実際の申込受付を有効にする', false],
 		];
 
-		foreach ( $options as $key => $option ) {
+		foreach ($options as $key => $option) {
 			$customizer->add_setting(
 				$key,
 				[
 					'default'           => $option[1],
-					'sanitize_callback' => function ( $value ) {
+					'sanitize_callback' => function ($value) {
 						return (bool) $value;
 					},
 				]
@@ -284,101 +289,107 @@ add_action(
 	}
 );
 
-function km_form_token() {
-	wp_nonce_field( 'km_apply', 'km_nonce' );
+function km_form_token()
+{
+	wp_nonce_field('km_apply', 'km_nonce');
 	echo '<input type="hidden" name="action" value="km_apply">';
 }
 
-function km_form_action() {
-	return admin_url( 'admin-post.php' );
+function km_form_action()
+{
+	return admin_url('admin-post.php');
 }
 
-function km_form_status() {
-	$status = isset( $_GET['km_status'] ) && is_string( $_GET['km_status'] )
-		? sanitize_key( wp_unslash( $_GET['km_status'] ) )
+function km_form_status()
+{
+	$status = isset($_GET['km_status']) && is_string($_GET['km_status'])
+		? sanitize_key(wp_unslash($_GET['km_status']))
 		: '';
 	return $status;
 }
 
-function km_post_field( $key ) {
-	return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] )
-		? sanitize_text_field( wp_unslash( $_POST[ $key ] ) )
+function km_post_field($key)
+{
+	return isset($_POST[$key]) && is_string($_POST[$key])
+		? sanitize_text_field(wp_unslash($_POST[$key]))
 		: '';
 }
 
-function km_application_submit() {
-	$finish = function ( $status ) {
-		wp_safe_redirect( add_query_arg( 'km_status', $status, km_link( 'apply' ) ) );
+function km_application_submit()
+{
+	$finish = function ($status) {
+		wp_safe_redirect(add_query_arg('km_status', $status, km_link('apply')));
 		exit;
 	};
 
 	if (
-		( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST'
+		($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
 		|| km_demo()
-		|| ! wp_verify_nonce( km_post_field( 'km_nonce' ), 'km_apply' )
-		|| km_post_field( 'website_check' ) !== ''
+		|| ! wp_verify_nonce(km_post_field('km_nonce'), 'km_apply')
+		|| km_post_field('website_check') !== ''
 	) {
-		$finish( 'invalid' );
+		$finish('invalid');
 	}
 
-	$name  = km_post_field( 'name' );
-	$kana  = km_post_field( 'kana' );
-	$email = sanitize_email( km_post_field( 'email' ) );
-	$phone = km_post_field( 'phone' );
-	$shop  = km_post_field( 'shop' );
-	$cat   = km_post_field( 'category' );
-	$desc  = isset( $_POST['description'] ) && is_string( $_POST['description']
-		) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '';
+	$name  = km_post_field('name');
+	$kana  = km_post_field('kana');
+	$email = sanitize_email(km_post_field('email'));
+	$phone = km_post_field('phone');
+	$shop  = km_post_field('shop');
+	$cat   = km_post_field('category');
+	$desc  = isset($_POST['description']) && is_string(
+		$_POST['description']
+	) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
 
-	$size  = km_setting( 'booth_section_1' );
-	$date  = km_setting( 'booth_section_2' );
-	$max   = max( 1, min( 10, (int) km_setting( 'booth_section_3' ) ) );
+	$size  = km_setting('booth_section_1');
+	$date  = km_setting('booth_section_2');
+	$max   = max(1, min(10, (int) km_setting('booth_section_3')));
 	$booths = filter_var(
-		km_post_field( 'booths' ),
+		km_post_field('booths'),
 		FILTER_VALIDATE_INT,
-		[ 'options' => [ 'min_range' => 1, 'max_range' => $max ] ]
+		['options' => ['min_range' => 1, 'max_range' => $max]]
 	);
 	$tables = filter_var(
-		km_post_field( 'tables' ),
+		km_post_field('tables'),
 		FILTER_VALIDATE_INT,
-		[ 'options' => [ 'min_range' => 0, 'max_range' => 10 ] ]
+		['options' => ['min_range' => 0, 'max_range' => 10]]
 	);
 	$chairs = filter_var(
-		km_post_field( 'chairs' ),
+		km_post_field('chairs'),
 		FILTER_VALIDATE_INT,
-		[ 'options' => [ 'min_range' => 0, 'max_range' => 10 ] ]
+		['options' => ['min_range' => 0, 'max_range' => 10]]
 	);
 
-	$length = preg_match_all( '/./us', $desc );
-	$site   = km_post_field( 'social' );
-	$site   = $site ? esc_url_raw( $site, [ 'http', 'https' ] ) : '';
+	$length = preg_match_all('/./us', $desc);
+	$site   = km_post_field('social');
+	$site   = $site ? esc_url_raw($site, ['http', 'https']) : '';
 
 	if (
 		! $name
 		|| ! $kana
-		|| ! is_email( $email )
+		|| ! is_email($email)
 		|| ! $shop
-		|| ! in_array( $cat, km_categories(), true )
+		|| ! in_array($cat, km_categories(), true)
 		|| ! $desc
 		|| false === $length
 		|| $length > 300
 		|| false === $booths
 		|| false === $tables
 		|| false === $chairs
-		|| km_post_field( 'consent' ) !== 'yes'
+		|| km_post_field('consent') !== 'yes'
 	) {
-		$finish( 'invalid' );
+		$finish('invalid');
 	}
 
-	foreach ( [ $name, $kana, $email, $phone, $shop, $site ] as $field ) {
-		if ( strlen( $field ) > 600 ) {
-			$finish( 'invalid' );
+	foreach ([$name, $kana, $email, $phone, $shop, $site] as $field) {
+		if (strlen($field) > 600) {
+			$finish('invalid');
 		}
 	}
 
-	$limit = 'km_apply_' . hash( 'sha256', strtolower( $email ) );
-	if ( get_transient( $limit ) ) {
-		$finish( 'wait' );
+	$limit = 'km_apply_' . hash('sha256', strtolower($email));
+	if (get_transient($limit)) {
+		$finish('wait');
 	}
 
 	$details = [
@@ -398,7 +409,7 @@ function km_application_submit() {
 	];
 
 	$lines = [];
-	foreach ( $details as $key => $value ) {
+	foreach ($details as $key => $value) {
 		$lines[] = $key . '：' . $value;
 	}
 
@@ -408,19 +419,19 @@ function km_application_submit() {
 				'post_type'    => 'km_application',
 				'post_status'  => 'private',
 				'post_title'   => '申込：' . $shop,
-				'post_content' => implode( "\n", $lines ),
+				'post_content' => implode("\n", $lines),
 			]
 		),
 		true
 	);
 
-	if ( is_wp_error( $id ) || ! $id ) {
-		$finish( 'invalid' );
+	if (is_wp_error($id) || ! $id) {
+		$finish('invalid');
 	}
 
-	set_transient( $limit, 1, 5 * MINUTE_IN_SECONDS );
-	$finish( 'sent' );
+	set_transient($limit, 1, 5 * MINUTE_IN_SECONDS);
+	$finish('sent');
 }
 
-add_action( 'admin_post_km_apply', 'km_application_submit' );
-add_action( 'admin_post_nopriv_km_apply', 'km_application_submit' );
+add_action('admin_post_km_apply', 'km_application_submit');
+add_action('admin_post_nopriv_km_apply', 'km_application_submit');
